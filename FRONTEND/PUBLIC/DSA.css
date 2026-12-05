@@ -1,0 +1,913 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================================
+   1. GLOBAL SETTINGS
+   ========================================================= */
+
+:root {
+    --ink: #17211f;
+    --muted: #687572;
+    --green: #0c735c;
+    --dark-green: #075b49;
+    --lime: #d8f36a;
+    --paper: #f6f8f5;
+    --line: #e3e9e4;
+    --white: #ffffff;
+    --blue: #1769aa;
+    --dark-blue: #10558c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* =========================================================
+   2. HEADER AND NAVIGATION
+   ========================================================= */
+
+/* THE ENTIRE TOP HEADER BACKGROUND IS WHITE */
+
+.site-header {
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+/* DSA EVENTS LOGO BUTTON */
+
+.site-header .brand {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    background: var(--dark-green);
+    color: #ffffff;
+    border-radius: 7px;
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    letter-spacing: -1.5px;
+}
+
+.site-header .brand span {
+    display: block;
+    font: 800 9px "DM Sans", sans-serif;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+/* HOME, EVENTS, MY BOOKING AND ABOUT BUTTONS */
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 15px;
+    border-radius: 7px;
+    background: var(--dark-green);
+    color: #ffffff;
+    font-weight: 800;
+    transition: background-color .2s ease;
+}
+
+.site-header nav a:hover {
+    background: var(--green);
+    color: #ffffff;
+}
+
+/* TOP EXPLORE EVENTS BUTTON */
+
+.site-header .header-button {
+    background: var(--dark-green);
+    color: #ffffff;
+    border: 1px solid var(--dark-green);
+    border-radius: 7px;
+    padding: 13px 19px;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.site-header .header-button:hover {
+    background: var(--green);
+    color: #ffffff;
+}
+
+/* GENERAL PRIMARY BUTTON */
+
+.primary-button {
+    background: var(--green);
+    color: var(--white);
+    border: 0;
+    border-radius: 7px;
+    padding: 13px 19px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: var(--dark-green);
+}
+
+/* =========================================================
+   3. HERO SECTION
+   ========================================================= */
+
+.hero {
+    min-height: 480px;
+    padding: 90px 10%;
+    background: linear-gradient(
+        110deg,
+        #102c27 0%,
+        #145c4b 70%,
+        #0d735c 100%
+    );
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid #ffffff24;
+    border-radius: 50%;
+    right: 8%;
+    top: 35px;
+    box-shadow:
+        0 0 0 45px #ffffff0b,
+        0 0 0 90px #ffffff08;
+}
+
+.hero-content {
+    max-width: 610px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0 0 14px;
+}
+
+.hero .eyebrow {
+    color: var(--lime);
+}
+
+h1,
+h2,
+h3 {
+    font-family: Manrope, sans-serif;
+    letter-spacing: -1.5px;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.08;
+    margin: 0 0 20px;
+}
+
+h1 span {
+    color: var(--lime);
+}
+
+.hero-content > p:not(.eyebrow) {
+    max-width: 510px;
+    line-height: 1.8;
+    color: #d5e2dd;
+    margin-bottom: 28px;
+}
+
+/* HERO EXPLORE EVENTS BUTTON */
+
+.hero .primary-button {
+    background: var(--lime);
+    color: #17352d;
+    font-weight: 800;
+}
+
+.hero .primary-button:hover {
+    background: #c5e650;
+    color: #17352d;
+}
+
+.hero-note {
+    position: absolute;
+    right: 10%;
+    bottom: 55px;
+    z-index: 1;
+    display: grid;
+    color: #d7e8e1;
+}
+
+.hero-note strong {
+    font: 800 50px Manrope;
+    color: #ffffff45;
+}
+
+.hero-note span {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   4. GENERAL SECTIONS
+   ========================================================= */
+
+.section {
+    padding: 75px 8%;
+    max-width: 1440px;
+    margin: auto;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+h2 {
+    font-size: 36px;
+    margin: 0 0 8px;
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* =========================================================
+   5. SEARCH AND FILTERS
+   ========================================================= */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.filters input,
+.filters select,
+.lookup-form input,
+.booking-card input,
+.booking-card select {
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: 7px;
+    padding: 14px;
+    color: var(--ink);
+    min-width: 0;
+}
+
+.filters input {
+    flex: 1;
+}
+
+.filters select {
+    width: 210px;
+    background: var(--white);
+}
+
+/* =========================================================
+   6. EVENT GRID
+   ========================================================= */
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* =========================================================
+   7. EVENT CARDS
+   ========================================================= */
+
+.event-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: #173d30;
+    cursor: pointer;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.event-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.42),
+            rgba(0, 0, 0, 0.62)
+        ),
+        var(--event-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform .4s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(20, 44, 32, 0.25);
+}
+
+.event-card:hover::before {
+    transform: scale(1.05);
+}
+
+.event-card-body {
+    position: relative;
+    z-index: 1;
+    padding: 19px;
+    background: transparent;
+    color: var(--white);
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: #eaf5ef;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.event-card .tag {
+    background: rgba(216, 243, 106, 0.96);
+    color: #173d30;
+}
+
+.event-card h3 {
+    display: block;
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 6px;
+    background: rgba(5, 62, 43, 0.96);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-align: center;
+    margin: 13px 0 12px;
+}
+
+.event-meta {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.event-card .event-meta {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+/* =========================================================
+   8. EVENT PRICE AND VIEW DETAILS BUTTON
+   ========================================================= */
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.event-card .card-bottom {
+    gap: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.price {
+    font-weight: 800;
+    color: var(--green);
+}
+
+.event-card .price {
+    color: #e5ff8b;
+    font-size: 14px;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.event-card .view-details-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    background-color: var(--white);
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.event-card .view-details-button:hover {
+    background-color: var(--white);
+    color: var(--dark-green);
+    border-color: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.event-card .view-details-button:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+.text-button {
+    border: 0;
+    background: none;
+    color: var(--green);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+/* =========================================================
+   9. KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+.event-card:focus-visible {
+    outline: 4px solid #b9ed77;
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   10. EVENT DETAILS
+   ========================================================= */
+
+.detail-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-top: 20px;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.detail-panel img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.detail-panel h2 {
+    margin-top: 15px;
+}
+
+/* TICKET ROW */
+
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* SELECT TICKET BUTTON */
+
+.ticket-row button[data-ticket-id] {
+    border: 2px solid var(--green);
+    color: var(--white);
+    background: var(--green);
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.ticket-row button[data-ticket-id]:hover {
+    background: var(--dark-green);
+    border-color: var(--dark-green);
+}
+
+/* JOIN WAITLIST BUTTON */
+
+.ticket-row button[data-waitlist-ticket-id] {
+    border: 2px solid var(--blue);
+    color: var(--white);
+    background: var(--blue);
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.ticket-row button[data-waitlist-ticket-id]:hover {
+    background: var(--dark-blue);
+    border-color: var(--dark-blue);
+}
+
+/* BACK TO EVENTS BUTTON */
+
+#back-to-events {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    background: var(--green);
+    color: var(--white);
+    border: 2px solid var(--green);
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#back-to-events:hover {
+    background: var(--dark-green);
+    border-color: var(--dark-green);
+    color: var(--white);
+}
+
+/* =========================================================
+   11. BOOKING
+   ========================================================= */
+
+.booking-section {
+    padding-top: 0;
+}
+
+.booking-card,
+.lookup-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.booking-card form {
+    display: grid;
+    gap: 15px;
+}
+
+.booking-card label {
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-card input,
+.booking-card select {
+    width: 100%;
+}
+
+.booking-total {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.small-note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.full-button {
+    width: 100%;
+}
+
+/* =========================================================
+   12. BOOKING LOOKUP AND CHECK-IN
+   ========================================================= */
+
+.lookup-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.lookup-form input {
+    flex: 1;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.result-card {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.result-card img {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    margin-top: 12px;
+}
+
+/* =========================================================
+   13. ABOUT SECTION
+   ========================================================= */
+
+.about-band {
+    padding: 75px 10%;
+    background: #e9f1e9;
+    text-align: center;
+}
+
+.about-band h2 {
+    font-size: 42px;
+}
+
+.about-band > p:last-child {
+    color: var(--muted);
+}
+
+/* =========================================================
+   14. FOOTER
+   ========================================================= */
+
+footer {
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer .brand {
+    background: transparent;
+    color: var(--white);
+    font-weight: 800;
+}
+
+footer .brand span {
+    color: var(--white);
+}
+
+/* FOOTER COPYRIGHT TEXT */
+
+footer p {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.7;
+}
+
+/* =========================================================
+   15. WAITLIST FORM
+   ========================================================= */
+
+.waitlist-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f5f8f5;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.waitlist-panel form {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.waitlist-panel label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.waitlist-panel input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--white);
+}
+
+/* WAITLIST FORM BUTTON */
+
+.waitlist-panel .primary-button {
+    margin-top: 5px;
+    background: var(--blue);
+    color: var(--white);
+    border: 2px solid var(--blue);
+    font-weight: 800;
+}
+
+.waitlist-panel .primary-button:hover {
+    background: var(--dark-blue);
+    color: var(--white);
+    border-color: var(--dark-blue);
+}
+
+/* =========================================================
+   16. HIDDEN SECTIONS
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   17. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-note {
+        display: none;
+    }
+
+    .detail-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        padding: 0 4%;
+    }
+
+    .site-header nav {
+        gap: 8px;
+    }
+
+    .site-header nav a {
+        padding: 9px 11px;
+    }
+}
+
+/* =========================================================
+   18. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 14px 5%;
+        gap: 12px;
+    }
+
+    .site-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .site-header nav a {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
+    .site-header .header-button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 75px 7%;
+        min-height: 430px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-card {
+        min-height: 330px;
+    }
+
+    .event-card-body {
+        padding: 17px;
+    }
+
+    .event-card h3 {
+        font-size: 19px;
+    }
+
+    .event-card .card-bottom {
+        flex-wrap: wrap;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters select {
+        width: 100%;
+    }
+
+    .lookup-form {
+        flex-direction: column;
+    }
+
+    .ticket-row {
+        flex-wrap: wrap;
+    }
+
+    footer {
+        gap: 15px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    footer p {
+        font-size: 15px;
+    }
+}

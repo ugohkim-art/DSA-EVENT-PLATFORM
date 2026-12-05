@@ -1,0 +1,129 @@
+<!-- DSA.HTML -->
+<!-- Location: FRONTEND/PUBLIC/DSA.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover events and book tickets with DSA Events.">
+<title>DSA Events | Discover. Book. Experience.</title>
+<link rel="stylesheet" href="DSA.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#home" aria-label="DSA Events home">DSA<span>EVENTS</span></a>
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#my-booking">My Booking</a>
+<a href="#about">About</a>
+</nav>
+<a class="header-button" href="#events">Explore events</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="eyebrow">MAKE ROOM FOR GREAT EXPERIENCES</p>
+<h1>Find your next<br><span>great experience.</span></h1>
+<p>Discover conferences, workshops, business gatherings and live experiences. Choose an event and book your ticket in minutes.</p>
+<a class="primary-button" href="#events">Explore events <span>→</span></a>
+</div>
+<div class="hero-note"><strong>DSA</strong><span>Discover. Book. Experience.</span></div>
+</section>
+
+<section class="section" id="events">
+<div class="section-heading">
+<div>
+<p class="eyebrow">WHAT'S HAPPENING</p>
+<h2>Explore events</h2>
+<p class="muted">Find an event that matches your interests.</p>
+</div>
+</div>
+<div class="filters">
+<input id="search-input" type="search" placeholder="Search events or cities..." aria-label="Search events">
+<select id="category-filter" aria-label="Filter by category">
+<option value="">All categories</option>
+<option>Technology</option>
+<option>Education</option>
+<option>Business</option>
+<option>Entertainment</option>
+<option>Healthcare</option>
+</select>
+</div>
+<p id="event-status" class="status" aria-live="polite">Loading events...</p>
+<div id="event-grid" class="event-grid"></div>
+</section>
+
+<section class="section detail-section" id="event-details" hidden>
+<button class="text-button" id="back-to-events" type="button">← Back to events</button>
+<div id="event-detail-content"></div>
+</section>
+
+<section class="section booking-section" id="booking-section" hidden>
+<div class="booking-card">
+<p class="eyebrow">YOUR TICKET</p>
+<h2>Reserve your ticket</h2>
+<p class="muted">A successful reservation holds the selected tickets for 24 hours.</p>
+<form id="booking-form">
+<input type="hidden" id="booking-event-id">
+<label>Ticket type
+<select id="ticket-type" required></select>
+</label>
+<label>Quantity
+<input id="ticket-quantity" type="number" min="1" max="10" value="1" required>
+</label>
+<label>Full name
+<input id="attendee-name" type="text" minlength="2" required placeholder="Your full name">
+</label>
+<label>Email address
+<input id="attendee-email" type="email" required placeholder="you@example.com">
+</label>
+<p id="booking-total" class="booking-total"></p>
+<p class="small-note">Demo checkout only. No real payment is collected.</p>
+<button class="primary-button full-button" type="submit">Reserve for 24 hours</button>
+</form>
+<div id="booking-message" class="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="section" id="my-booking">
+<div class="lookup-card">
+<p class="eyebrow">YOUR DSA TICKET</p>
+<h2>Find a booking</h2>
+<p class="muted">Enter the confirmed booking reference shown after checkout.</p>
+<form id="lookup-form" class="lookup-form">
+<input id="lookup-reference" placeholder="e.g. DSA-A1B2C3D4" required>
+<button class="primary-button" type="submit">Find booking</button>
+</form>
+<div id="lookup-result" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="section checkin-section" id="check-in">
+<div class="lookup-card">
+<p class="eyebrow">EVENT STAFF DEMO</p>
+<h2>Validate a ticket</h2>
+<p class="muted">Paste the QR token from a confirmed booking to simulate staff check-in.</p>
+<form id="checkin-form" class="lookup-form">
+<input id="checkin-token" placeholder="QR token" required>
+<button class="primary-button" type="submit">Validate ticket</button>
+</form>
+<div id="checkin-result" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="about-band" id="about">
+<p class="eyebrow">ABOUT DSA</p>
+<h2>More than a ticket.<br>It's your next experience.</h2>
+<p>DSA brings event discovery and simple ticket booking together in one place.</p>
+</section>
+</main>
+
+<footer>
+<a class="brand" href="#home">DSA<span>EVENTS</span></a>
+<p>© 2026 DSA Events. Learning project demonstration.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
