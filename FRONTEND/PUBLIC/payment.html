@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Events | Payments</title>
+<link rel="stylesheet" href="DSA.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/DSA.html">DSA<span>EVENTS</span></a>
+<a class="header-button" href="/DSA.html">Back to events</a>
+</header>
+<main class="section">
+<section class="payment-card">
+<p class="eyebrow">PAGE 3 OF 3</p>
+<h1>DSA Payments</h1>
+<div id="payment-summary" class="payment-summary">Loading reservation...</div>
+<form id="payment-form">
+<h2>Select payment method</h2>
+<div class="payment-methods">
+<label><input type="radio" name="paymentMethod" value="Card" required> Card</label>
+<label><input type="radio" name="paymentMethod" value="Bank Transfer"> Bank Transfer</label>
+<label><input type="radio" name="paymentMethod" value="USSD"> USSD</label>
+<label><input type="radio" name="paymentMethod" value="USDT"> USDT</label>
+<label><input type="radio" name="paymentMethod" value="Naira"> Naira</label>
+<label><input type="radio" name="paymentMethod" value="Scan to Pay"> Scan to Pay (QR)</label>
+</div>
+<div id="payment-instructions" class="method-instructions" aria-live="polite">Select a payment method to view its instructions.</div>
+<p class="payment-disclosure">Payment processing is not connected to a live provider. The current verification step is simulated and does not confirm receipt of real money. Do not enter card details. Do not transfer money until DSA Events confirms the bank and beneficiary details through an official channel.</p>
+<button id="verify-payment" class="primary-button full-button" type="submit">Continue</button>
+</form>
+<p id="payment-message" aria-live="polite"></p>
+<div id="ticket-output" aria-live="polite"></div>
+</section>
+</main>
+<script src="payment.js"></script>
+</body>
+</html>

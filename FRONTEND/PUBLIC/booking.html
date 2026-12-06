@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Events | Book Your Ticket</title>
+<link rel="stylesheet" href="DSA.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/DSA.html">DSA<span>EVENTS</span></a>
+<a class="header-button" href="/DSA.html">Back to events</a>
+</header>
+<main class="section">
+<section class="booking-card payment-card">
+<p class="eyebrow">PAGE 2 OF 3</p>
+<h1>Book your ticket</h1>
+<div id="booking-event-summary" class="payment-summary">Loading event information...</div>
+<form id="booking-form">
+<label>Ticket quantity
+<input id="ticket-quantity" type="number" min="1" max="10" value="1" required>
+</label>
+<label>Full name
+<input id="attendee-name" type="text" minlength="2" autocomplete="name" placeholder="Enter your full name" required>
+</label>
+<label>Email address
+<input id="attendee-email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+</label>
+<p id="booking-total" class="booking-total"></p>
+<button id="reserve-button" class="primary-button full-button" type="submit">Continue to payment</button>
+</form>
+<p id="booking-message" class="status" aria-live="polite"></p>
+</section>
+</main>
+<script src="booking.js"></script>
+</body>
+</html>

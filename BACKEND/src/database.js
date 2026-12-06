@@ -1,15 +1,12 @@
 const Database = require("better-sqlite3");
 const fs = require("node:fs");
 const path = require("node:path");
-
 const dataDir = path.join(__dirname, "..", "data");
 fs.mkdirSync(dataDir, { recursive: true });
-
 const db = new Database(path.join(dataDir, "dsa.sqlite"));
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 db.pragma("busy_timeout = 5000");
-
 db.exec(`
   CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,7 +21,6 @@ db.exec(`
     image_url TEXT,
     featured INTEGER NOT NULL DEFAULT 0
   );
-
   CREATE TABLE IF NOT EXISTS ticket_types (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
@@ -34,7 +30,6 @@ db.exec(`
     sold INTEGER NOT NULL DEFAULT 0 CHECK(sold >= 0),
     UNIQUE(event_id, name)
   );
-
   CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     reference TEXT NOT NULL UNIQUE,
@@ -50,7 +45,6 @@ db.exec(`
     checked_in INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
-
   CREATE TABLE IF NOT EXISTS waitlist (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     event_id INTEGER NOT NULL REFERENCES events(id),
@@ -62,7 +56,6 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 `);
-
 // Add new columns to older databases without deleting existing records.
 function addColumnIfMissing(table, column, definition) {
   const columns = db.prepare(`PRAGMA table_info(${table})`).all();
@@ -70,11 +63,13 @@ function addColumnIfMissing(table, column, definition) {
     db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
   }
 }
-
 addColumnIfMissing("waitlist", "reservation_id", "INTEGER");
 addColumnIfMissing("waitlist", "offered_at", "TEXT");
 addColumnIfMissing("waitlist", "updated_at", "TEXT");
 
+// Payment metadata is stored with each booking. Existing records remain intact.
+addColumnIfMissing("bookings", "payment_method", "TEXT");
+addColumnIfMissing("bookings", "payment_reference", "TEXT");
 db.exec(`
   CREATE TABLE IF NOT EXISTS ticket_reservations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -93,16 +88,12 @@ db.exec(`
     waitlist_id INTEGER,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
-
   CREATE INDEX IF NOT EXISTS idx_reservations_active
   ON ticket_reservations(ticket_type_id, status, expires_at);
-
   CREATE INDEX IF NOT EXISTS idx_waitlist_fifo
   ON waitlist(ticket_type_id, status, id);
 `);
-
 const eventCount = db.prepare("SELECT COUNT(*) AS total FROM events").get().total;
-
 if (eventCount === 0) {
   const addEvent = db.prepare(`
     INSERT INTO events
@@ -114,7 +105,6 @@ if (eventCount === 0) {
     INSERT INTO ticket_types (event_id,name,price,capacity)
     VALUES (?,?,?,?)
   `);
-
   const seed = db.transaction(() => {
     const events = [
       ["dsa-engineering-conference","DSA Engineering Conference","Technology","A practical gathering for software developers, engineering students and technology enthusiasts.","Landmark Centre","Lagos","2027-02-20","10:00","https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900",1],
@@ -126,7 +116,6 @@ if (eventCount === 0) {
       ["healthcare-innovation-day","Healthcare Innovation Day","Healthcare","A forum on healthcare delivery, diagnostics and responsible innovation.","Lagos Marriott Hotel","Lagos","2027-05-22","09:00","https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900",0],
       ["creative-music-festival","Creative Music Festival","Entertainment","An outdoor celebration of emerging music and creative talent.","Tafawa Balewa Square","Lagos","2027-06-05","16:00","https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900",0]
     ];
-
     for (const row of events) {
       const event = addEvent.run({
         slug: row[0], title: row[1], category: row[2], description: row[3],
@@ -138,8 +127,7 @@ if (eventCount === 0) {
       addTicket.run(event.lastInsertRowid, "VVIP", 25000, 10);
     }
   });
-
   seed();
 }
-
 module.exports = db;
+ 

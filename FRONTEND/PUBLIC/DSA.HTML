@@ -1,5 +1,3 @@
-<!-- DSA.HTML -->
-<!-- Location: FRONTEND/PUBLIC/DSA.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,10 +10,10 @@
 <body>
 <header class="site-header">
 <a class="brand" href="#home" aria-label="DSA Events home">DSA<span>EVENTS</span></a>
-<nav>
+<nav aria-label="Main navigation">
 <a href="#home">Home</a>
 <a href="#events">Events</a>
-<a href="#my-booking">My Booking</a>
+<a href="#my-booking">My Ticket</a>
 <a href="#about">About</a>
 </nav>
 <a class="header-button" href="#events">Explore events</a>
@@ -44,11 +42,8 @@
 <input id="search-input" type="search" placeholder="Search events or cities..." aria-label="Search events">
 <select id="category-filter" aria-label="Filter by category">
 <option value="">All categories</option>
-<option>Technology</option>
-<option>Education</option>
-<option>Business</option>
-<option>Entertainment</option>
-<option>Healthcare</option>
+<option>Technology</option><option>Education</option><option>Business</option>
+<option>Entertainment</option><option>Healthcare</option>
 </select>
 </div>
 <p id="event-status" class="status" aria-live="polite">Loading events...</p>
@@ -60,56 +55,17 @@
 <div id="event-detail-content"></div>
 </section>
 
-<section class="section booking-section" id="booking-section" hidden>
-<div class="booking-card">
-<p class="eyebrow">YOUR TICKET</p>
-<h2>Reserve your ticket</h2>
-<p class="muted">A successful reservation holds the selected tickets for 24 hours.</p>
-<form id="booking-form">
-<input type="hidden" id="booking-event-id">
-<label>Ticket type
-<select id="ticket-type" required></select>
-</label>
-<label>Quantity
-<input id="ticket-quantity" type="number" min="1" max="10" value="1" required>
-</label>
-<label>Full name
-<input id="attendee-name" type="text" minlength="2" required placeholder="Your full name">
-</label>
-<label>Email address
-<input id="attendee-email" type="email" required placeholder="you@example.com">
-</label>
-<p id="booking-total" class="booking-total"></p>
-<p class="small-note">Demo checkout only. No real payment is collected.</p>
-<button class="primary-button full-button" type="submit">Reserve for 24 hours</button>
-</form>
-<div id="booking-message" class="status" aria-live="polite"></div>
-</div>
-</section>
-
 <section class="section" id="my-booking">
 <div class="lookup-card">
 <p class="eyebrow">YOUR DSA TICKET</p>
-<h2>Find a booking</h2>
-<p class="muted">Enter the confirmed booking reference shown after checkout.</p>
+<h2>Find your ticket</h2>
+<p class="muted">Enter the ticket reference and the email address used when booking. Both are required to view your ticket.</p>
 <form id="lookup-form" class="lookup-form">
-<input id="lookup-reference" placeholder="e.g. DSA-A1B2C3D4" required>
-<button class="primary-button" type="submit">Find booking</button>
+<input id="lookup-reference" name="reference" placeholder="Ticket reference" autocomplete="off" required>
+<input id="lookup-email" name="email" type="email" placeholder="Booking email address" autocomplete="email" required>
+<button class="primary-button" type="submit">Find my ticket</button>
 </form>
 <div id="lookup-result" aria-live="polite"></div>
-</div>
-</section>
-
-<section class="section checkin-section" id="check-in">
-<div class="lookup-card">
-<p class="eyebrow">EVENT STAFF DEMO</p>
-<h2>Validate a ticket</h2>
-<p class="muted">Paste the QR token from a confirmed booking to simulate staff check-in.</p>
-<form id="checkin-form" class="lookup-form">
-<input id="checkin-token" placeholder="QR token" required>
-<button class="primary-button" type="submit">Validate ticket</button>
-</form>
-<div id="checkin-result" aria-live="polite"></div>
 </div>
 </section>
 
@@ -122,7 +78,7 @@
 
 <footer>
 <a class="brand" href="#home">DSA<span>EVENTS</span></a>
-<p>© 2026 DSA Events. Learning project demonstration.</p>
+<p>© 2026 DSA Events.</p>
 </footer>
 <script src="app.js"></script>
 </body>
