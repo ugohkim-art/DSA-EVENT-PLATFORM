@@ -1,5 +1,10 @@
 # DSA EVENT PLATFORM
 ### Digital Event Management and Ticketing Platform
+
+**UGOH CHIBUEZE LUCKY**
+
+**Email: Ugohkim@gmail.com**
+
 ## Project Introduction
 
 The DSA Event Platform is a web-based event management and ticketing application designed to simplify event discovery, registration, ticket booking and event attendance management. The platform allows users to explore available events, view event details, select ticket categories, make bookings, join waiting lists and access booking-related services.
